@@ -22,9 +22,16 @@ export default function App() {
 
     const interval = setInterval(() => {
       setVisible(false);
+
+      const fadeDuration = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+        ? 0
+        : FADE_DURATION;
+
       fadeTimeout = setTimeout(() => {
         setIndex((current) => (current + 1) % stickers.length);
-      }, FADE_DURATION);
+      }, fadeDuration);
     }, STICKER_INTERVAL);
 
     return () => {
